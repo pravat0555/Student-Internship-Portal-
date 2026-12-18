@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternHub | Student Internship Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <a href="#home" class="logo">Intern<span>Hub.</span></a>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav id="navbar">
+            <a href="#home" onclick="closeMenu()">Home</a>
+            <a href="#internships" onclick="closeMenu()">Internships</a>
+            <a href="#apply" onclick="closeMenu()">Apply</a>
+            <a href="#applications" onclick="closeMenu()">My Applications</a>
+        </nav>
+
+        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">
+            ☾ <span>Dark Mode</span>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <span class="hero-label">✦ YOUR CAREER STARTS HERE</span>
+
+            <h1>
+                Discover Your Next
+                <span>Big Opportunity.</span>
+            </h1>
+
+            <p>
+                Explore exciting internships, develop professional skills
+                and take your first step towards a successful career.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search job title or company..."
+                >
+                <button onclick="searchInternships()">Search →</button>
+            </div>
+
+            <a href="#internships" class="explore-link">
+                Explore Opportunities ↓
+            </a>
+        </div>
+
+        <div class="hero-decoration">
+            <div class="floating-card">
+                <span class="floating-icon">✦</span>
+                <div>
+                    <strong>Career Growth</strong>
+                    <small>Build your future today</small>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="stat">
+            <h2>50+</h2>
+            <p>Internship Opportunities</p>
+        </div>
+
+        <div class="stat">
+            <h2>70+</h2>
+            <p>Partner Companies</p>
+        </div>
+
+        <div class="stat">
+            <h2>0.5k+</h2>
+            <p>Happy Students</p>
+        </div>
+    </section>
+
+    <!-- Internship Section -->
+    <section class="container" id="internships">
+
+        <div class="section-title">
+            <span class="eyebrow">FIND YOUR OPPORTUNITY</span>
+            <h2>Explore Internships<span>.</span></h2>
+            <p>Discover opportunities that match your skills and interests.</p>
+        </div>
+
+        <div class="filters">
+
+            <select id="categoryFilter" onchange="filterInternships()">
+                <option value="All">All Categories</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Design">Design</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Java Development">Java Development</option>
+            </select>
+
+            <select id="typeFilter" onchange="filterInternships()">
+                <option value="All">All Types</option>
+                <option value="Remote">Remote</option>
+                <option value="On-site">On-site</option>
+                <option value="Hybrid">Hybrid</option>
+            </select>
+
+        </div>
+
+        <div class="internship-grid" id="internshipGrid"></div>
+
+    </section>
+
+    <!-- Apply Section -->
+    <section class="apply-section" id="apply">
+
+        <div class="apply-content">
+            <span class="eyebrow">YOUR FUTURE BEGINS TODAY</span>
+
+            <h2>Ready to Start Your <span>Career Journey?</span></h2>
+
+            <p>
+                Don't wait for the perfect opportunity.
+                Find an internship, showcase your skills
+                and gain real-world experience.
+            </p>
+
+            <a href="#internships" class="apply-main-btn">
+                Find an Internship →
+            </a>
+        </div>
+
+        <div class="apply-visual">
+            <div class="visual-icon">✦</div>
+            <h3>Your Dream Career</h3>
+            <p>One opportunity can change everything.</p>
+            <div class="visual-bottom">
+                <span>Learn</span>
+                <span>Grow</span>
+                <span>Succeed</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Application Tracking -->
+    <section class="application-section" id="applications">
+
+        <div class="section-title">
+            <span class="eyebrow">KEEP AN EYE ON YOUR PROGRESS</span>
+            <h2>My Applications<span>.</span></h2>
+            <p>Track all your submitted internship applications.</p>
+        </div>
+
+        <div class="application-list">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Internship</th>
+                        <th>Company</th>
+                        <th>Date Applied</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicationTable">
+                    <tr>
+                        <td colspan="4" class="no-data">
+                            No applications yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Application Modal -->
+    <div class="modal" id="applyModal">
+
+        <div class="modal-content">
+
+            <button class="close-modal" onclick="closeModal()">×</button>
+
+            <span class="eyebrow">TAKE THE NEXT STEP</span>
+            <h2>Apply for Internship</h2>
+            <p class="modal-description">
+                Fill in your details to submit your application.
+            </p>
+
+            <form id="applicationForm">
+
+                <label>Internship Position</label>
+                <input type="text" id="jobTitle" readonly>
+
+                <label>Full Name</label>
+                <input type="text" id="studentName"
+                    placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="studentEmail"
+                    placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="studentPhone"
+                    placeholder="10-digit mobile number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+
+                <label>Your Skills</label>
+                <textarea id="studentSkills"
+                    placeholder="Example: HTML, CSS, JavaScript..."
+                    rows="3" required></textarea>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="cancel-btn"
+                        onclick="closeModal()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="submit-btn">
+                        Submit Application →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <a href="#home" class="footer-logo">Intern<span>Hub.</span></a>
+
+        <p>Connecting students with opportunities to grow.</p>
+
+        <div class="footer-line"></div>
+
+        <small>© 2026 InternHub. All Rights Reserved.</small>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
